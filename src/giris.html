@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Kampüs Etkinlik</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+        .kutu {
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #00000012;
+        }
+        h1 { color: #172554; }
+        p { color: #64748b; }
+        label { display: block; margin-top: 18px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            background: #1d4ed8;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #mesaj { margin-top: 15px; }
+        a { color: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="kutu">
+        <h1>Tekrar Hoş Geldin!</h1>
+        <p>Kampüs Etkinlik hesabına giriş yap.</p>
+
+        <form id="girisFormu">
+            <label>E-posta</label>
+            <input type="email" name="email" required>
+
+            <label>Şifre</label>
+            <input type="password" name="sifre" required>
+
+            <button type="submit">Giriş Yap</button>
+        </form>
+
+        <div id="mesaj" role="status"></div>
+
+        <p>Henüz hesabın yok mu? <a href="kayit.html">Kayıt ol</a></p>
+    </div>
+
+    <script>
+        document.getElementById('girisFormu')
+        .addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const mesaj = document.getElementById('mesaj');
+            const buton = this.querySelector('button');
+
+            buton.disabled = true;
+            mesaj.textContent = 'Giriş yapılıyor...';
+
+            try {
+                const cevap = await fetch('giris.php', {
+                    method: 'POST',
+                    body: new FormData(this)
+                });
+
+                const sonuc = await cevap.json();
+
+                mesaj.textContent = sonuc.mesaj;
+
+                if (sonuc.basarili) {
+                    window.location.href = 'panel.php';
+                }
+            } catch (hata) {
+                mesaj.textContent = 'Sunucuya ulaşılamadı.';
+            } finally {
+                buton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
