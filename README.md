@@ -82,3 +82,4 @@ Jira:
 
 Bu çalışma YBS 471 dersi kapsamında yürütülen dönem projesidir. Proje planı ve dokümantasyonu ekip tarafından değerlendirilmiş ve güncellenmiştir.
 - Kayıt kontenjanı 0 olunca buton kapanır (US-11 / BUG-01).
+- Aynı QR kod ile çift yoklama alınması engellenir (US-17, BUG-03)
