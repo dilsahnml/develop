@@ -81,3 +81,4 @@ Jira:
 ## Akademik Not
 
 Bu çalışma YBS 471 dersi kapsamında yürütülen dönem projesidir. Proje planı ve dokümantasyonu ekip tarafından değerlendirilmiş ve güncellenmiştir.
+- Kayıt kontenjanı 0 olunca buton kapanır (US-11 / BUG-01).
