@@ -82,3 +82,4 @@ Jira:
 
 Bu çalışma YBS 471 dersi kapsamında yürütülen dönem projesidir. Proje planı ve dokümantasyonu ekip tarafından değerlendirilmiş ve güncellenmiştir.
 - Kayıt kontenjanı 0 olunca buton kapanır (US-11 / BUG-01).
+- Geçmiş tarihli etkinlik oluşturulamaz ve red durumunda bildirim gönderilir (US-04, US-06, BUG-02, BUG-04)
